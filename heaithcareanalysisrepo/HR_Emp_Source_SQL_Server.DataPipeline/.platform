@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "HR_Emp_Source_SQL_Server"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6360eed-34dd-80e5-404d-3a0017e4e5bc"
+  }
+}

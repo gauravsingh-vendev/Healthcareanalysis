@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "b5875ea0d1ba9b1b6bec",
+  "position": {
+    "x": 31.990949062765164,
+    "y": 261.25941734591549,
+    "z": 6000,
+    "height": 819.32375099637443,
+    "width": 1249.4242883957727,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "pipeline_name"
+                }
+              },
+              "queryRef": "data_summary_snapshot.pipeline_name",
+              "nativeQueryRef": "pipeline_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "layer_name"
+                }
+              },
+              "queryRef": "data_summary_snapshot.layer_name",
+              "nativeQueryRef": "layer_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "table_name"
+                }
+              },
+              "queryRef": "data_summary_snapshot.table_name",
+              "nativeQueryRef": "table_name"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "data_summary_snapshot"
+                        }
+                      },
+                      "Property": "row_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(data_summary_snapshot.row_count)",
+              "nativeQueryRef": "Sum of row_count"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "data_summary_snapshot"
+                        }
+                      },
+                      "Property": "invalid_row_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(data_summary_snapshot.invalid_row_count)",
+              "nativeQueryRef": "Sum of invalid_row_count"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "data_summary_snapshot"
+                        }
+                      },
+                      "Property": "duplicate_row_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(data_summary_snapshot.duplicate_row_count)",
+              "nativeQueryRef": "Sum of duplicate_row_count"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "snapshot_timestamp"
+                }
+              },
+              "queryRef": "data_summary_snapshot.snapshot_timestamp",
+              "nativeQueryRef": "snapshot_timestamp"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "data_summary_snapshot"
+                      }
+                    },
+                    "Property": "invalid_row_count"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Snapshot Details'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

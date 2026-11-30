@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Snapshot_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a9b8c3ac-5a9c-9eb3-4078-3fce0a78cd89"
+  }
+}

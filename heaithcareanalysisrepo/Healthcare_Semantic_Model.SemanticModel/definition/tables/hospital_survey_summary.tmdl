@@ -1,0 +1,76 @@
+table hospital_survey_summary
+	lineageTag: 2df70e72-f6cb-4b9e-870b-3f913814808a
+	sourceLineageTag: [Gold].[hospital_survey_summary]
+
+	column Facility_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f04b6afb-7bc4-46d2-92a5-b5c0d2d99bfc
+		sourceLineageTag: Facility_ID
+		summarizeBy: none
+		sourceColumn: Facility_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility_Name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c0d92189-e23c-453f-b9de-4b2065a29a98
+		sourceLineageTag: Facility_Name
+		summarizeBy: none
+		sourceColumn: Facility_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e3eb9b70-9682-42fa-b494-da4fbc75c7aa
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Survey_Measure_Record_Count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2ce323e2-c070-4925-8d03-c5b386f08b1f
+		sourceLineageTag: Survey_Measure_Record_Count
+		summarizeBy: sum
+		sourceColumn: Survey_Measure_Record_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Distinct_Measure_Count
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 78ba816e-40a2-4877-9c80-737b964be282
+		sourceLineageTag: Distinct_Measure_Count
+		summarizeBy: sum
+		sourceColumn: Distinct_Measure_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Completed_Surveys
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 31c67006-39bc-4a6d-82a0-3d89b4db99f4
+		sourceLineageTag: Total_Completed_Surveys
+		summarizeBy: sum
+		sourceColumn: Total_Completed_Surveys
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hospital_survey_summary = entity
+		mode: directLake
+		source
+			entityName: hospital_survey_summary
+			schemaName: Gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

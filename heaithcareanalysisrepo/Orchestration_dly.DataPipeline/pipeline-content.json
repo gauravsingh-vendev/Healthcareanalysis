@@ -1,0 +1,171 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "3b8e9bc0-347f-965a-4ade-af8fc0dbdf94",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "healthcare_pipeline",
+        "dependsOn": []
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "d6360eed-34dd-80e5-404d-3a0017e4e5bc",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "HR_Emp_Source_SQL_Server",
+        "dependsOn": [
+          {
+            "activity": "healthcare_pipeline",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "01aa3eb9-4263-9fdb-4b51-9f3703338494",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Hospital_General_Information",
+        "dependsOn": [
+          {
+            "activity": "HR_Emp_Source_SQL_Server",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "4c647f72-70d0-482f-b854-ea34f1b43707",
+          "pipelineId": "75608f71-6924-47c6-9319-defc330591f2",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "1c2ff6cc-054d-4571-b920-54724ad6d217"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "ShoppingMart_MasterPipeline",
+        "dependsOn": [
+          {
+            "activity": "Hospital_General_Information",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🟢 <b>PIPELINE EXECUTION SUCCESSFUL</b></p> <p style=\"color:green; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p> <br/> <b>Status:</b> Success <br/><br/> <b>Pipeline:</b> @{pipeline().PipelineName} <br/><br/> <b>Message:</b> @{pipeline().PipelineName} ran successfully.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "4c30fb96-4287-4647-babe-0c10a71dfb22"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_Success_Alert",
+        "dependsOn": [
+          {
+            "activity": "ShoppingMart_MasterPipeline",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>&nbsp;&nbsp;<br>\n <strong>Status:</strong> Failed <br>\n<br>\n <strong>Pipeline:</strong> @{pipeline().PipelineName} <br>\n<br>\n <strong>Message:</strong> @{pipeline().PipelineName} failed during execution. Please check the failed activity and pipeline run details.</p>\n<p>🔴 <strong>PIPELINE EXECUTION FAILED</strong></p>\n<p>━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "4c30fb96-4287-4647-babe-0c10a71dfb22"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_Failed _Alert",
+        "dependsOn": [
+          {
+            "activity": "ShoppingMart_MasterPipeline",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

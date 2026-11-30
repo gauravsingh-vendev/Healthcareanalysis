@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "3e9d48f500c5e5eed3ba",
+  "position": {
+    "x": 1345.3971355840683,
+    "y": 17.77274947931398,
+    "z": 5000,
+    "height": 314.57766578385741,
+    "width": 524.29610963976245,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "layer_name"
+                }
+              },
+              "queryRef": "data_summary_snapshot.layer_name",
+              "nativeQueryRef": "layer_name",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "data_summary_snapshot"
+                        }
+                      },
+                      "Property": "table_name"
+                    }
+                  },
+                  "Function": 2
+                }
+              },
+              "queryRef": "Count(data_summary_snapshot.table_name)",
+              "nativeQueryRef": "Count of table_name1"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "data_summary_snapshot"
+                      }
+                    },
+                    "Property": "table_name"
+                  }
+                },
+                "Function": 2
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tables by Data Layer.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

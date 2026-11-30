@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Hospital_General_Information"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "01aa3eb9-4263-9fdb-4b51-9f3703338494"
+  }
+}

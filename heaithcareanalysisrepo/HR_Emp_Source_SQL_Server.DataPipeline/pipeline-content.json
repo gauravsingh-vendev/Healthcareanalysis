@@ -1,0 +1,178 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "hr_employees_1000",
+                "database": "FabricDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": false,
+            "enableTimestampNtz": false,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "Bronze",
+                "table": "hr_employees"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "healthcare_lakehouse",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "14230a23-2eac-87fc-403a-044b79c59039",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Bronze_hr_employe",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "2e51d4ee-3f97-8f1a-4b73-5f7d0cb9535a",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "silver_hr_employee",
+        "dependsOn": [
+          {
+            "activity": "Bronze_hr_employe",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "3d2b3d46-794d-9c9d-4cde-5b504bee24a3",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "gold_hr_employee_summary",
+        "dependsOn": [
+          {
+            "activity": "silver_hr_employee",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🟢 <b>PIPELINE EXECUTION SUCCESSFUL</b></p>\n<p style=\"color:green; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>\n<br/>\n<b>Status:</b> Success\n<br/><br/>\n<b>Pipeline:</b> @{pipeline().PipelineName}\n<br/><br/>\n<b>Message:</b> @{pipeline().PipelineName} ran successfully.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "db9b5706-7910-484d-8cee-83b202725760"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_Success_Alert",
+        "dependsOn": [
+          {
+            "activity": "gold_hr_employee_summary",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🔴 <b>PIPELINE EXECUTION FAILED</b></p>\n<p style=\"color:red; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>\n<br/>\n<b>Status:</b> Failed\n<br/><br/>\n<b>Pipeline:</b> @{pipeline().PipelineName}\n<br/><br/>\n<b>Message:</b> @{pipeline().PipelineName} failed during execution.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel"
+        },
+        "externalReferences": {
+          "connection": "db9b5706-7910-484d-8cee-83b202725760"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_Failure_Alert",
+        "dependsOn": [
+          {
+            "activity": "gold_hr_employee_summary",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

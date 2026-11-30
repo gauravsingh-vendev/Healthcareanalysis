@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "patient_records"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "45c71c7a-3415-a69c-435a-e508f1dde444"
+  }
+}

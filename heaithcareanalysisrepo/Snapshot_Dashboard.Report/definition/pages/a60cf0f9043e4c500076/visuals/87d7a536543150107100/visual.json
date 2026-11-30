@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "87d7a536543150107100",
+  "position": {
+    "x": 1345.3971355840683,
+    "y": 734.01455349566731,
+    "z": 4000,
+    "height": 321.686765575583,
+    "width": 538.51430922321356,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "snapshot_timestamp"
+                }
+              },
+              "queryRef": "data_summary_snapshot.snapshot_timestamp",
+              "nativeQueryRef": "snapshot_timestamp",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "data_summary_snapshot"
+                    }
+                  },
+                  "Property": "layer_name"
+                }
+              },
+              "queryRef": "data_summary_snapshot.layer_name",
+              "nativeQueryRef": "layer_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "data_summary_snapshot"
+                        }
+                      },
+                      "Property": "row_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(data_summary_snapshot.row_count)",
+              "nativeQueryRef": "Sum of row_count"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "data_summary_snapshot"
+                  }
+                },
+                "Property": "snapshot_timestamp"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Row Count Trend Over Time.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

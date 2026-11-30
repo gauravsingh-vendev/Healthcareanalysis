@@ -1,0 +1,105 @@
+table hospital_overview
+	lineageTag: 859e2407-ec2e-47aa-a0f1-1345d9c5728d
+	sourceLineageTag: [Gold].[hospital_overview]
+
+	column Facility_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8567c15d-9dad-4177-9474-785f00f1e914
+		sourceLineageTag: Facility_ID
+		summarizeBy: none
+		sourceColumn: Facility_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility_Name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 88cee74b-005a-4eec-9458-994de0c927fd
+		sourceLineageTag: Facility_Name
+		summarizeBy: none
+		sourceColumn: Facility_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: df352b9b-f6cd-4454-b241-a1620cefafc7
+		sourceLineageTag: Address
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City_Town
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c638e550-7119-4595-9929-5da1cbb10295
+		sourceLineageTag: City_Town
+		summarizeBy: none
+		sourceColumn: City_Town
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c603eaad-4a94-406c-9a5d-55caeddcf5de
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZIP_Code
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: f0c569c3-6b3d-4dfc-856d-9e9fea5f7de7
+		sourceLineageTag: ZIP_Code
+		summarizeBy: count
+		sourceColumn: ZIP_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column County_Parish
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3987ea18-fa9f-4248-bee2-26dcfc5c5c26
+		sourceLineageTag: County_Parish
+		summarizeBy: none
+		sourceColumn: County_Parish
+
+		annotation SummarizationSetBy = Automatic
+
+	column Telephone_Number
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8f2fe690-1bef-4e0d-aa0d-9e7dff546108
+		sourceLineageTag: Telephone_Number
+		summarizeBy: none
+		sourceColumn: Telephone_Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hospital_overall_rating
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 91558e87-d5bc-4a93-ab51-6e21d832b3f4
+		sourceLineageTag: Hospital_overall_rating
+		summarizeBy: sum
+		sourceColumn: Hospital_overall_rating
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hospital_overview = entity
+		mode: directLake
+		source
+			entityName: hospital_overview
+			schemaName: Gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

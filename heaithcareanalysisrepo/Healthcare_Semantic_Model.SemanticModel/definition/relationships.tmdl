@@ -1,0 +1,12 @@
+relationship d03cc55b-ce91-6077-8d77-6f0d5894b373
+	fromColumn: hcahps_survey_details.Facility_ID
+	toColumn: hospital_overview.Facility_ID
+
+relationship 52d564bc-51c5-5b53-d15b-7cad518fec29
+	fromColumn: hospital_survey_summary.Facility_ID
+	toColumn: hospital_overview.Facility_ID
+
+relationship a6013b05-b297-a82c-d65d-56bf44937411
+	fromColumn: hcahps_data_quality.Facility_ID
+	toColumn: hospital_overview.Facility_ID
+

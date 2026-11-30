@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "snapshot_weekly"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2aea3c17-c612-a217-40a8-065496dcfa2a"
+  }
+}

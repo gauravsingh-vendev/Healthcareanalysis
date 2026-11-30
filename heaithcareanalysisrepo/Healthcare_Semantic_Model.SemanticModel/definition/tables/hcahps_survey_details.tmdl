@@ -1,0 +1,152 @@
+table hcahps_survey_details
+	lineageTag: 1c8fbb92-9b24-463e-a6a3-1e5d30e316e7
+	sourceLineageTag: [Gold].[hcahps_survey_details]
+
+	column Facility_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7c1c0af8-e9e8-409e-b9bb-470c7c2e4694
+		sourceLineageTag: Facility_ID
+		summarizeBy: none
+		sourceColumn: Facility_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facility_Name
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 386dd988-94ec-4925-b487-df5b52ede578
+		sourceLineageTag: Facility_Name
+		summarizeBy: none
+		sourceColumn: Facility_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a1033ce4-d50b-41cc-afb9-65fe15fcd762
+		sourceLineageTag: State
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column HCAHPS_Measure_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9d5ff024-dd1e-4dca-b2a7-00d629d18563
+		sourceLineageTag: HCAHPS_Measure_ID
+		summarizeBy: none
+		sourceColumn: HCAHPS_Measure_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column HCAHPS_Question
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 84cdd4c7-9e62-4ad7-8e13-8759f05b5523
+		sourceLineageTag: HCAHPS_Question
+		summarizeBy: none
+		sourceColumn: HCAHPS_Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column HCAHPS_Answer_Description
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b8381bd5-7f3e-438b-8749-032bf997e655
+		sourceLineageTag: HCAHPS_Answer_Description
+		summarizeBy: none
+		sourceColumn: HCAHPS_Answer_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Patient_Survey_Star_Rating
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 21c802b2-6c3d-4677-8b98-b3c5f32f9dc3
+		sourceLineageTag: Patient_Survey_Star_Rating
+		summarizeBy: sum
+		sourceColumn: Patient_Survey_Star_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+	column HCAHPS_Answer_Percent
+		dataType: double
+		sourceProviderType: float
+		lineageTag: efa7fa77-fd66-4820-bf21-be581f2c2474
+		sourceLineageTag: HCAHPS_Answer_Percent
+		summarizeBy: sum
+		sourceColumn: HCAHPS_Answer_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HCAHPS_Linear_Mean_Value
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 5cf72b75-180c-438e-8dc3-7537eaff8386
+		sourceLineageTag: HCAHPS_Linear_Mean_Value
+		summarizeBy: sum
+		sourceColumn: HCAHPS_Linear_Mean_Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Number_of_Completed_Surveys
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 780b23a1-3a46-4fd9-a65e-62f9691edb45
+		sourceLineageTag: Number_of_Completed_Surveys
+		summarizeBy: sum
+		sourceColumn: Number_of_Completed_Surveys
+
+		annotation SummarizationSetBy = Automatic
+
+	column Survey_Response_Rate_Percent
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		lineageTag: 15544a17-7bad-4485-b7c4-1be68a6400ed
+		sourceLineageTag: Survey_Response_Rate_Percent
+		summarizeBy: sum
+		sourceColumn: Survey_Response_Rate_Percent
+
+		annotation SummarizationSetBy = Automatic
+
+	column Start_Date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: de27e57a-7d43-49a8-a3ba-20eeb2a46dff
+		sourceLineageTag: Start_Date
+		summarizeBy: none
+		sourceColumn: Start_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column End_Date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: d0084dad-f0c7-42a5-a5d1-349908299d08
+		sourceLineageTag: End_Date
+		summarizeBy: none
+		sourceColumn: End_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hcahps_survey_details = entity
+		mode: directLake
+		source
+			entityName: hcahps_survey_details
+			schemaName: Gold
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

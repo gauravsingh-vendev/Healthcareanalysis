@@ -1,0 +1,435 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "Hospital_General_Information",
+                "database": "FabricDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": false,
+            "enableTimestampNtz": false,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "Bronze",
+                "table": "Hospital_General_Information"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "lakehouse_hospital_general_information",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "a8b2659f-9c44-b9f9-453c-d321b38f1705",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy_Hospital_General_Information",
+        "dependsOn": []
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "schema": "dbo",
+                "table": "HCAHPS-Hospital",
+                "database": "FabricDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": false,
+            "enableTimestampNtz": false,
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "Bronze",
+                "table": "HCAHPS_Hospital"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "lakehouse_hospital_general_information",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "a8b2659f-9c44-b9f9-453c-d321b38f1705",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy_HCAHPS_Hospital",
+        "dependsOn": []
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "79adf2c4-2050-b97e-4251-54dea45f48dd",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver_Hospital",
+        "dependsOn": [
+          {
+            "activity": "Mark_Batch_Processed",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "caa2a342-bc69-9bab-4f5e-af6c27367f4e",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver_HCAHPS",
+        "dependsOn": [
+          {
+            "activity": "Silver_Hospital",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Copy",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": {
+              "value": "SELECT\n    Source_Row_ID,\n    Facility_ID,\n    Facility_Name,\n    Address,\n    City_Town,\n    State,\n    ZIP_Code,\n    County_Parish,\n    Telephone_Number,\n    Hospital_Type,\n    Hospital_Ownership,\n    Emergency_Services,\n    Hospital_overall_rating,\n    Record_Created_Date\nFROM dbo.Healthcare_Incremental_Staging\nWHERE IsProcessed = 0\n  AND Source_Row_ID BETWEEN\n      @{activity('Get_Next_Batch_Range').output.firstRow.StartRowID}\n      AND\n      @{activity('Get_Next_Batch_Range').output.firstRow.EndRowID}\nORDER BY Source_Row_ID;",
+              "type": "Expression"
+            },
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00",
+            "datasetSettings": {
+              "type": "SqlServerTable",
+              "typeProperties": {
+                "database": "FabricDemo"
+              },
+              "schema": [],
+              "externalReferences": {
+                "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+              },
+              "annotations": []
+            }
+          },
+          "sink": {
+            "type": "LakehouseTableSink",
+            "tableActionOption": "Append",
+            "applyVOrder": false,
+            "enableTimestampNtz": false,
+            "partitionOption": "None",
+            "datasetSettings": {
+              "type": "LakehouseTable",
+              "typeProperties": {
+                "schema": "Bronze",
+                "table": "healthcare_incremental"
+              },
+              "schema": [],
+              "linkedService": {
+                "name": "lakehouse_hospital_general_information",
+                "properties": {
+                  "type": "Lakehouse",
+                  "typeProperties": {
+                    "artifactId": "a8b2659f-9c44-b9f9-453c-d321b38f1705",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "rootFolder": "Tables"
+                  },
+                  "annotations": []
+                }
+              },
+              "annotations": []
+            }
+          },
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": {
+              "allowDataTruncation": true,
+              "treatBooleanAsNumber": false
+            }
+          },
+          "enableStaging": false
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Copy_Hospital_Incremental",
+        "dependsOn": [
+          {
+            "activity": "Get_Next_Batch_Range",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "database": "FabricDemo",
+          "storedProcedureName": "[dbo].[usp_MarkHealthcareBatchProcessed]",
+          "storedProcedureParameters": {
+            "EndRowID": {
+              "value": {
+                "value": "@activity('Get_Next_Batch_Range').output.firstRow.EndRowID",
+                "type": "Expression"
+              },
+              "type": "Int32"
+            },
+            "StartRowID": {
+              "value": {
+                "value": "@activity('Get_Next_Batch_Range').output.firstRow.StartRowID",
+                "type": "Expression"
+              },
+              "type": "Int32"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Mark_Batch_Processed",
+        "dependsOn": [
+          {
+            "activity": "Copy_Hospital_Incremental",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "SqlServerSource",
+            "sqlReaderQuery": "EXEC dbo.usp_GetNextHealthcareBatchRange @BatchSize = 100;",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "SqlServerTable",
+            "typeProperties": {
+              "database": "FabricDemo"
+            },
+            "schema": [],
+            "externalReferences": {
+              "connection": "cce39758-71e1-4a14-bf6e-d65a657c1270"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Get_Next_Batch_Range",
+        "dependsOn": [
+          {
+            "activity": "Copy_Hospital_General_Information",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Copy_HCAHPS_Hospital",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "TridentNotebook",
+        "typeProperties": {
+          "notebookId": "151828ef-8cb8-b009-4077-9a79f5e4f1ed",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Silver_Hospital_Incremental",
+        "dependsOn": [
+          {
+            "activity": "Silver_HCAHPS",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🟢 <b>PIPELINE EXECUTION SUCCESSFUL</b></p>\n<p style=\"color:green; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>\n<br/>\n<b>Status:</b> Success\n<br/><br/>\n<b>Pipeline:</b> @{pipeline().PipelineName}\n<br/><br/>\n<b>Message:</b> @{pipeline().PipelineName} ran successfully.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel",
+          "subject": ""
+        },
+        "externalReferences": {
+          "connection": "db9b5706-7910-484d-8cee-83b202725760"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_success_alert",
+        "dependsOn": [
+          {
+            "activity": "Silver_Hospital_Incremental",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "MicrosoftTeams",
+        "typeProperties": {
+          "content": "<p>🔴 <b>PIPELINE EXECUTION FAILED</b></p>\n<p style=\"color:red; font-size:20px; font-weight:bold;\">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>\n<br/>\n<b>Status:</b> Failed\n<br/><br/>\n<b>Pipeline:</b> @{pipeline().PipelineName}\n<br/><br/>\n<b>Message:</b> @{pipeline().PipelineName} failed during execution.",
+          "teamId": "5671cec9-6464-452f-8dd5-68bbf729ca15",
+          "channelId": "19:WAp8kyaPMTlXWP7d46KsjtFCX778MVDLImRGJKT8Y8A1@thread.tacv2",
+          "operationType": "SendMessageInChannel",
+          "subject": ""
+        },
+        "externalReferences": {
+          "connection": "db9b5706-7910-484d-8cee-83b202725760"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Fabric_failure_alert",
+        "dependsOn": [
+          {
+            "activity": "Silver_Hospital_Incremental",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "AK Dynamic API with parameters"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "faf4c1d1-ea86-aebd-420e-de0972f27dd1"
+  }
+}
